@@ -7,13 +7,9 @@ namespace HappyDay::Config
 
 	namespace Entity
 	{
-<<<<<<< HEAD
-		inline constexpr float GRAVITY = 1500.0f;
-		inline constexpr float JUMP_FORCE = 600.0f;
-=======
+
 		inline constexpr float GRAVITY = 1800.0f;
 		inline constexpr float JUMP_FORCE = 800.0f;
->>>>>>> ebf5333 (.gitattributes, .gitignore, README.md 및 LICENSE.txt을(를) 추가합니다.)
 	}
 
 	namespace Player

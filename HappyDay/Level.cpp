@@ -26,6 +26,8 @@ namespace HappyDay::Level
 				case 'F': tiles.push_back({ TileType::Falling, bounds }); break;
 				case 'S': tiles.push_back({ TileType::Spike, bounds }); break;
 				case 'N': tiles.push_back({ TileType::NoCollision, bounds }); break;
+				case 'L': tiles.push_back(SlidingTile(bounds, Direction::Left)); break;
+				case 'R': tiles.push_back(SlidingTile(bounds, Direction::Right)); break;
 				default:  throw std::runtime_error("Invalid tile type.");
 				}
 			}

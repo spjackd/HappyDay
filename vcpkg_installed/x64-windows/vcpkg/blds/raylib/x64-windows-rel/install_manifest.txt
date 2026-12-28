@@ -1,8 +1,0 @@
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/lib/raylib.lib
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/bin/raylib.dll
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/include/raylib.h
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/include/rlgl.h
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/include/raymath.h
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/lib/pkgconfig/raylib.pc
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/lib/cmake/raylib/raylib-config-version.cmake
-C:/Users/ajqowld205/source/repos/HappyDay/vcpkg_installed/x64-windows/vcpkg/pkgs/raylib_x64-windows/lib/cmake/raylib/raylib-config.cmake

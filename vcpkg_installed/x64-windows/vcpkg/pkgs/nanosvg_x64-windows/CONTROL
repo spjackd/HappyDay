@@ -1,7 +1,0 @@
-Package: nanosvg
-Version: 2023-12-29
-Depends: vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 7c00d6bb272ed6cf7178610f20f5568bf04c600ff43ebb387c4e27f9bfbb4dea
-Description: NanoSVG is a simple stupid single-header-file SVG parser. It is accompanied by a simple SVG rasterizer.

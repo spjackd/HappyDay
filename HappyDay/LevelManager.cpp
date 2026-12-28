@@ -30,8 +30,25 @@ namespace HappyDay::Level
 			if (!tile.active || !tile.triggered) continue;
 			tile.timer += deltaTime;
 			if (tile.timer >= .3f) tile.active = false;
-		}// 현재 레벨의 업데이트 로직 수행
-	}
+
+			if (tile.type == TileType::Sliding)
+			{
+				SlidingTile& slidingTile = static_cast<SlidingTile&>(tile);
+				switch (slidingTile.direction)
+				{
+				case Direction::Left:
+					slidingTile.bounds.x -= 100.0f * deltaTime; // 왼쪽으로 이동
+					break;
+				case Direction::Right:
+					slidingTile.bounds.x += 100.0f * deltaTime; // 오른쪽으로 이동
+					break;
+				default:
+					break;
+				}
+			}
+		}
+	}// 현재 레벨의 업데이트 로직 수행
+
 
 	void LevelManager::Draw() const
 	{

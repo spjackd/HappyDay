@@ -1,7 +1,0 @@
-Package: glfw3
-Version: 3.5.1
-Depends: vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: dddc3e89ab88a8d8a51cd3f60df509cb18e9129bbb3a05ae41996eddb89ebd92
-Description: GLFW is a free, Open Source, multi-platform library for OpenGL, OpenGL ES and Vulkan application development. It provides a simple, platform-independent API for creating windows, contexts and surfaces, reading input, handling events, etc.

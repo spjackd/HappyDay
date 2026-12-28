@@ -1,6 +1,0 @@
-Package: stb
-Version: 2026-08-02
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 3d25518718ed47c9265a5852721881f1562b732c4a6d6926a330e107b0b5c31a
-Description: public domain header-only libraries
