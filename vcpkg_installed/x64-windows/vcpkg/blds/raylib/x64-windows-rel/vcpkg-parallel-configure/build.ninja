@@ -1,0 +1,9 @@
+rule CreateProcess
+  command = $process
+
+build ../CMakeCache.txt: CreateProcess
+  process = "C:/Users/ajqowld205/AppData/Local/vcpkg/downloads/tools/cmake-4.4.3-windows/cmake-4.4.3-windows-x86_64/bin/ctest.exe" --test-dir release --verbose --no-tests=error
+
+build ../../x64-windows-dbg/CMakeCache.txt: CreateProcess
+  process = "C:/Users/ajqowld205/AppData/Local/vcpkg/downloads/tools/cmake-4.4.3-windows/cmake-4.4.3-windows-x86_64/bin/ctest.exe" --test-dir debug --verbose --no-tests=error
+

@@ -1,0 +1,148 @@
+#include <raylib.h>
+#include <raymath.h>
+#include <iostream>
+#include "Game.hpp"
+#include "GameConfig.hpp"
+
+#if SUPPORT_CUSTOM_FRAME_CONTROL
+#error Custom frame control is ENABLED
+#endif
+
+namespace HappyDay
+{
+	namespace {
+		float playTime = 0.0f;
+
+		// 화면에 텍스트와 FPS를 그리는 함수
+		void DrawUI()
+		{
+			DrawText("Hello, Happy Day!", 190, 200, 20, BLACK);
+			DrawFPS(10, 10);
+			DrawText("Use Arrow Keys or A/D to move, Space to jump.", 10, 30, 20, BLACK);
+			DrawText("Scroll mouse wheel to zoom camera.", 10, 50, 20, BLACK);
+			DrawText(TextFormat("Play Time: %.2f seconds", playTime), 10, 70, 20, BLACK);
+			DrawText("Made by ajqowld205", 10, 90, 20, LIGHTGRAY);
+		}
+
+
+		void UpdateCamera(Camera2D& camera, Vector2 playerPos, Vector2 mapSize)
+		{
+			const float w = Config::SCREEN_WIDTH, h = Config::SCREEN_HEIGHT;
+			const float halfW = w / (2.0f * camera.zoom);
+			const float halfH = h / (2.0f * camera.zoom);
+
+			camera.offset = { w / 2.0f, h / 2.0f };
+			camera.target.x = (mapSize.x > halfW * 2) ? Clamp(playerPos.x + Config::Player::WIDTH / 2, halfW, mapSize.x - halfW) : mapSize.x / 2;
+			camera.target.y = (mapSize.y > halfH * 2) ? Clamp(playerPos.y + Config::Player::HEIGHT / 2, halfH, mapSize.y - halfH) : mapSize.y - halfH;
+		}
+		bool CheckRecTriangle(Rectangle r, Vector2 a, Vector2 b, Vector2 c)
+		{
+			const Vector2 t[3]{ a, b, c };
+			const Vector2 q[4]{ { r.x, r.y },{ r.x + r.width, r.y },
+				{ r.x + r.width, r.y + r.height },{ r.x, r.y + r.height } };
+
+			for (auto p : t) if (CheckCollisionPointRec(p, r)) return true;
+			for (auto p : q) if (CheckCollisionPointTriangle(p, a, b, c)) return true;
+
+			Vector2 hit{};
+			for (int i = 0; i < 3; i++)
+				for (int j = 0; j < 4; j++)
+					if (CheckCollisionLines(t[i], t[(i + 1) % 3], q[j], q[(j + 1) % 4], &hit))
+						return true;
+			return false;
+		}
+		bool TouchesSpike(const Rectangle& body, std::span<const Level::Tile> tiles)
+		{
+			for (const auto& tile : tiles)
+			{
+				if (tile.active && tile.type == Level::TileType::Spike
+					&& CheckRecTriangle(body, { tile.bounds.x, tile.bounds.y + tile.bounds.height }, { tile.bounds.x + tile.bounds.width / 2, tile.bounds.y }, { tile.bounds.x + tile.bounds.width, tile.bounds.y + tile.bounds.height }))
+					return true;
+			}
+			return false;
+		}
+
+
+	}
+
+
+	Game::Game()
+	{
+		InitWindow(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT, "Happy Day");
+		SetTargetFPS(144);
+		std::cout << IsWindowReady() << std::endl;
+		levelManager.LoadLevel("LEVEL_1");
+		player.SetPosition(levelManager.GetCurrentLevel().GetPlayerStart());
+		camera.target = player.GetPosition();
+		camera.offset = { GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f };
+		camera.zoom = 1.0f;
+
+	}
+
+	Game::~Game()
+	{
+		CloseWindow();
+	}
+
+	void Game::Run()
+	{
+		int frame{};
+		while (!WindowShouldClose())
+		{
+			Update();
+			Draw();
+			if (++frame % 144 == 0)
+			{
+				std::cout << "ready=" << IsWindowReady()
+					<< " minimized=" << IsWindowMinimized()
+					<< " time=" << GetTime()
+					<< " frameTime=" << GetFrameTime()
+					<< " Player " << player.GetPosition().x << ", " << player.GetPosition().y << std::endl;
+			}
+		}
+	}
+	void Game::Draw() const
+	{
+		BeginDrawing();
+		ClearBackground(RAYWHITE);
+		BeginMode2D(camera);
+
+		levelManager.Draw();
+		player.Draw();
+
+		EndMode2D();
+		DrawUI();
+		EndDrawing();
+	}
+
+	void Game::RestartLevel()
+	{
+		levelManager.LoadLevel("LEVEL_1");
+		player.Respawn(levelManager.GetCurrentLevel().GetPlayerStart());
+	}
+
+	void Game::Update()
+	{
+		float deltaTime = GetFrameTime();
+		playTime += deltaTime;
+
+		camera.zoom += ((float)GetMouseWheelMove() * 0.05f);
+
+		if (camera.zoom > 3.0f) camera.zoom = 3.0f;
+		else if (camera.zoom < 0.25f) camera.zoom = 0.25f;
+
+		if (IsKeyPressed(KEY_C)) camera.zoom = 1.0f;
+
+		levelManager.Update(deltaTime);
+		player.Update(deltaTime, levelManager.GetCurrentLevel().GetTiles());
+
+		const Vector2 pos = player.GetPosition();
+		const bool fell = pos.y > levelManager.GetCurrentLevel().GetMapSize().y;
+
+		if (fell || TouchesSpike({ pos.x, pos.y, 50, 50 }, levelManager.GetCurrentLevel().GetTiles()))
+		{
+			RestartLevel();
+		}
+		UpdateCamera(camera, player.GetPosition(), levelManager.GetCurrentLevel().GetMapSize());
+	}
+}

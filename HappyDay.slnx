@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="HappyDay/HappyDay.vcxproj" Id="b90ae912-3cf7-4cc3-8d46-095a865f9702" />
+</Solution>
