@@ -4,7 +4,7 @@
 namespace HappyDay::Level
 {
 	enum class TileType {
-		Ground, Falling, Hidden, Block, Spike, Coin, PlayerStart, Goal, NoCollision, Sliding
+		Ground, Falling, Hidden, Block, Spike, Coin, PlayerStart, Goal, NoCollision, Sliding, HiddenSpike
 	};
 
 	enum class Direction {

@@ -54,13 +54,15 @@ namespace HappyDay
 						return true;
 			return false;
 		}
-		bool TouchesSpike(const Rectangle& body, std::span<const Level::Tile> tiles)
+		bool TouchesSpike(const Rectangle& body, std::span<Level::Tile> tiles)
 		{
-			for (const auto& tile : tiles)
+			for (auto& tile : tiles)
 			{
-				if (tile.active && tile.type == Level::TileType::Spike
-					&& CheckRecTriangle(body, { tile.bounds.x, tile.bounds.y + tile.bounds.height }, { tile.bounds.x + tile.bounds.width / 2, tile.bounds.y }, { tile.bounds.x + tile.bounds.width, tile.bounds.y + tile.bounds.height }))
+				if (tile.active && (tile.type == Level::TileType::Spike || tile.type == Level::TileType::HiddenSpike)
+					&& CheckRecTriangle(body, { tile.bounds.x, tile.bounds.y + tile.bounds.height }, { tile.bounds.x + tile.bounds.width / 2, tile.bounds.y }, { tile.bounds.x + tile.bounds.width, tile.bounds.y + tile.bounds.height })) {
+					tile.triggered = true; // Spike 타일이 플레이어에 의해 트리거되었음을 표시
 					return true;
+				}
 			}
 			return false;
 		}
@@ -135,6 +137,24 @@ namespace HappyDay
 		float deltaTime = GetFrameTime();
 		playTime += deltaTime;
 
+		// 재시작 대기 중
+		if (isRestartPending)
+		{
+			restartTimer -= deltaTime;
+
+			if (restartTimer <= 0.0f)
+			{
+				isRestartPending = false;
+				RestartLevel();
+			}
+
+			levelManager.Update(deltaTime);
+			UpdateCamera(camera, player.GetPosition(),
+				levelManager.GetCurrentLevel().GetMapSize());
+
+			return;
+		}
+
 		camera.zoom += ((float)GetMouseWheelMove() * 0.05f);
 
 		if (camera.zoom > 3.0f) camera.zoom = 3.0f;
@@ -148,18 +168,25 @@ namespace HappyDay
 		const Vector2 pos = player.GetPosition();
 		const bool fell = pos.y > levelManager.GetCurrentLevel().GetMapSize().y;
 
-		if (fell || TouchesSpike(player.GetBounds(), levelManager.GetCurrentLevel().GetTiles()))
+		if (fell || TouchesSpike(player.GetBounds(),
+			levelManager.GetCurrentLevel().GetTiles()))
 		{
-			RestartLevel();
+			isRestartPending = true;
+			restartTimer = 1.0f;
 		}
-		else if (pos.x + Config::Player::WIDTH > levelManager.GetCurrentLevel().GetGoal().value().x)
+		else if (pos.x + Config::Player::WIDTH >
+			levelManager.GetCurrentLevel().GetGoal().value().x)
 		{
 			levelIndex++;
+
 			if (levelIndex >= HappyDay::Level::LEVELS.size())
 				levelIndex = 0;
-			RestartLevel();
+
+			isRestartPending = true;
+			restartTimer = 1.0f;
 		}
 
-		UpdateCamera(camera, player.GetPosition(), levelManager.GetCurrentLevel().GetMapSize());
+		UpdateCamera(camera, player.GetPosition(),
+			levelManager.GetCurrentLevel().GetMapSize());
 	}
 }

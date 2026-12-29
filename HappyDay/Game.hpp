@@ -13,6 +13,9 @@ namespace HappyDay
 		float playTime{};
 		size_t levelIndex{};
 
+		float restartTimer = 0.0f;
+		bool isRestartPending = false;
+
 		void Update();
 		void Draw() const;
 		void RestartLevel();

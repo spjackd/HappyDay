@@ -45,6 +45,11 @@ namespace HappyDay::Level
 
 				if (tile.timer >= SLIDE_TIME) tile.active = false;
 			}
+			else if (tile.type == TileType::HiddenSpike)
+			{
+				constexpr float SPIKE_TIME = 1.0f / 6.0f;
+				tile.timer += deltaTime;
+			}
 		}
 	}// 현재 레벨의 업데이트 로직 수행
 
@@ -82,6 +87,14 @@ namespace HappyDay::Level
 					break;
 				case TileType::NoCollision:
 					DrawRectangleRec(tile.bounds, GRAY);
+					break;
+				case TileType::HiddenSpike:
+					if (!tile.triggered) continue;
+					DrawTriangle(
+						{ tile.bounds.x, tile.bounds.y + tile.bounds.height },
+						{ tile.bounds.x + tile.bounds.width, tile.bounds.y + tile.bounds.height },
+						{ tile.bounds.x + tile.bounds.width / 2, tile.bounds.y },
+						Fade(RED, std::min(tile.timer * 6.0f, 1.0f)));
 					break;
 				default:
 					break;
