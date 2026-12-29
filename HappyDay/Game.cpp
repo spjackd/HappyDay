@@ -15,12 +15,16 @@ namespace HappyDay
 		// 화면에 텍스트와 FPS를 그리는 함수
 		void DrawUI(float playTime)
 		{
-			DrawText("Hello, Happy Day!", 190, 200, 20, BLACK);
 			DrawFPS(10, 10);
 			DrawText("Use Arrow Keys or A/D to move, Space to jump.", 10, 30, 20, BLACK);
 			DrawText("Scroll mouse wheel to zoom camera.", 10, 50, 20, BLACK);
 			DrawText(TextFormat("Play Time: %.2f seconds", playTime), 10, 70, 20, BLACK);
-			DrawText("Made by ajqowld205", 10, 90, 20, LIGHTGRAY);
+			if (playTime < 8.0f)
+			{
+				float alpha = Clamp(1.0f - (playTime - 5.0f) / 3.0f, 0.0f, 1.0f);
+
+				DrawText("Made by ajqowld205", 10, 90, 20, Fade(RED, alpha));
+			}
 		}
 
 
@@ -68,10 +72,13 @@ namespace HappyDay
 	Game::Game()
 	{
 		InitWindow(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT, "Happy Day");
-		SetTargetFPS(144);
+		Image icon = LoadImage("assets/icon.png");
+		SetWindowIcon(icon);
+		UnloadImage(icon);
+		SetTargetFPS(Config::TARGET_FPS);
 		std::cout << IsWindowReady() << std::endl;
 		levelManager.LoadLevel(levelIndex);
-		player.SetPosition(levelManager.GetCurrentLevel().GetPlayerStart());
+		player.SetPosition(*levelManager.GetCurrentLevel().GetPlayerStart());
 		camera.target = player.GetPosition();
 		camera.offset = { GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f };
 		camera.zoom = 1.0f;
@@ -120,7 +127,7 @@ namespace HappyDay
 	void Game::RestartLevel()
 	{
 		levelManager.LoadLevel(levelIndex);
-		player.Respawn(levelManager.GetCurrentLevel().GetPlayerStart());
+		player.Respawn(*levelManager.GetCurrentLevel().GetPlayerStart());
 	}
 
 	void Game::Update()
@@ -145,6 +152,14 @@ namespace HappyDay
 		{
 			RestartLevel();
 		}
+		else if (pos.x + Config::Player::WIDTH > levelManager.GetCurrentLevel().GetGoal().value().x)
+		{
+			levelIndex++;
+			if (levelIndex >= HappyDay::Level::LEVELS.size())
+				levelIndex = 0;
+			RestartLevel();
+		}
+
 		UpdateCamera(camera, player.GetPosition(), levelManager.GetCurrentLevel().GetMapSize());
 	}
 }

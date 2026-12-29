@@ -48,7 +48,7 @@ namespace HappyDay
 
 			if (vy > 0)
 			{
-				position.y = std::min(position.y, tile.bounds.y - 50);
+				position.y = std::min(position.y, tile.bounds.y - Config::Player::HEIGHT);
 				isGrounded = true;
 				OnLand(tile);
 			}
@@ -61,6 +61,6 @@ namespace HappyDay
 	}
 	void Entity::Draw() const
 	{
-		DrawRectangleRec({ position.x, position.y, 50, 50 }, BLUE);
+		DrawRectangleRec({ position.x, position.y, Config::Player::WIDTH, Config::Player::HEIGHT }, BLUE);
 	}
 }

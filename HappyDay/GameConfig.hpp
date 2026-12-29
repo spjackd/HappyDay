@@ -4,6 +4,7 @@ namespace HappyDay::Config
 {
 	inline constexpr int SCREEN_WIDTH = 800;
 	inline constexpr int SCREEN_HEIGHT = 600;
+	inline constexpr int TARGET_FPS = 240;
 
 	namespace Entity
 	{
@@ -14,8 +15,8 @@ namespace HappyDay::Config
 
 	namespace Player
 	{
-		inline constexpr float WIDTH = 50.0f;
-		inline constexpr float HEIGHT = 50.0f;
+		inline constexpr float WIDTH = 35.0f;
+		inline constexpr float HEIGHT = 35.0f;
 		inline constexpr float OFFSET_X = 3.f;
 		inline constexpr float OFFSET_Y = .5f;
 	}

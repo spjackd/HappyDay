@@ -8,7 +8,7 @@ namespace HappyDay {
 	class Entity {
 	private:
 		Vector2 position{};
-		float speed{ 350.0f };
+		float speed{ 325.0f };
 		bool canJump{};
 		float width{ 50.0f }, height{ 50.0f };
 
