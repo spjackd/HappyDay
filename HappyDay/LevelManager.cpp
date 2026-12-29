@@ -36,10 +36,14 @@ namespace HappyDay::Level
 			}
 			else if (tile.type == TileType::Sliding)
 			{
-				tile.timer += deltaTime;
+				constexpr float SLIDE_TIME = 1.0f / 6.0f;
 				const float dir = (tile.direction == Direction::Left) ? -1.0f : 1.0f;
-				tile.bounds.x += dir * 400.0f * deltaTime;
-				if (tile.timer >= .5f) tile.active = false;
+
+				tile.timer += deltaTime;
+				tile.bounds.x += dir * 300.0f * deltaTime;
+				tile.alpha = 1.0f - tile.timer / SLIDE_TIME;   // 1 → 0
+
+				if (tile.timer >= SLIDE_TIME) tile.active = false;
 			}
 		}
 	}// 현재 레벨의 업데이트 로직 수행
@@ -55,7 +59,8 @@ namespace HappyDay::Level
 				switch (tile.type)
 				{
 				case TileType::Sliding:
-					[[fallthrough]];
+					DrawRectangleRec(tile.bounds, Fade(GRAY, tile.alpha));
+					break;
 				case TileType::Ground:
 					DrawRectangleRec(tile.bounds, GRAY);
 					break;
