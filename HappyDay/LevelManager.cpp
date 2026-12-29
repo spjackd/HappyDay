@@ -32,7 +32,7 @@ namespace HappyDay::Level
 			if (tile.type == TileType::Falling)
 			{
 				tile.timer += deltaTime;
-				if (tile.timer >= 0.3f) tile.active = false;
+				if (tile.timer >= 0.15f) tile.active = false;
 			}
 			else if (tile.type == TileType::Sliding)
 			{
@@ -47,7 +47,6 @@ namespace HappyDay::Level
 			}
 			else if (tile.type == TileType::HiddenSpike)
 			{
-				constexpr float SPIKE_TIME = 1.0f / 6.0f;
 				tile.timer += deltaTime;
 			}
 		}
