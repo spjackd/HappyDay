@@ -16,8 +16,8 @@ namespace HappyDay {
 		float velocityX{};
 		float velocityY{};
 		bool isGrounded{};
-		void Jump(float jumpStrength) {
-			velocityY = -Config::Entity::JUMP_FORCE; // 점프 힘 적용
+		void Jump(float jumpStrength = Config::Entity::JUMP_FORCE) {
+			velocityY = -jumpStrength; // 점프 힘 적용
 			isGrounded = false; // 점프 중이므로 바닥에 있지 않음 
 		}
 		virtual void OnHeadHit(Level::Tile&) {} // 머리가 천장에 부딪혔을 때 호출되는 함수

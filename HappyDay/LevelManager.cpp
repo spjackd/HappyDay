@@ -28,23 +28,18 @@ namespace HappyDay::Level
 		for (auto& tile : currentLevel.GetTiles())
 		{
 			if (!tile.active || !tile.triggered) continue;
-			tile.timer += deltaTime;
-			if (tile.timer >= .3f) tile.active = false;
 
-			if (tile.type == TileType::Sliding)
+			if (tile.type == TileType::Falling)
 			{
-				SlidingTile& slidingTile = static_cast<SlidingTile&>(tile);
-				switch (slidingTile.direction)
-				{
-				case Direction::Left:
-					slidingTile.bounds.x -= 100.0f * deltaTime; // 왼쪽으로 이동
-					break;
-				case Direction::Right:
-					slidingTile.bounds.x += 100.0f * deltaTime; // 오른쪽으로 이동
-					break;
-				default:
-					break;
-				}
+				tile.timer += deltaTime;
+				if (tile.timer >= 0.3f) tile.active = false;
+			}
+			else if (tile.type == TileType::Sliding)
+			{
+				tile.timer += deltaTime;
+				const float dir = (tile.direction == Direction::Left) ? -1.0f : 1.0f;
+				tile.bounds.x += dir * 400.0f * deltaTime;
+				if (tile.timer >= .5f) tile.active = false;
 			}
 		}
 	}// 현재 레벨의 업데이트 로직 수행
@@ -59,6 +54,8 @@ namespace HappyDay::Level
 			{
 				switch (tile.type)
 				{
+				case TileType::Sliding:
+					[[fallthrough]];
 				case TileType::Ground:
 					DrawRectangleRec(tile.bounds, GRAY);
 					break;

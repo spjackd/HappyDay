@@ -10,6 +10,7 @@ namespace HappyDay
 		Player player;
 		Level::LevelManager levelManager;
 		Camera2D camera{};
+		float playTime{};
 
 		void Update();
 		void Draw() const;

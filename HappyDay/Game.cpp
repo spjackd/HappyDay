@@ -11,10 +11,9 @@
 namespace HappyDay
 {
 	namespace {
-		float playTime = 0.0f;
 
 		// 화면에 텍스트와 FPS를 그리는 함수
-		void DrawUI()
+		void DrawUI(float playTime)
 		{
 			DrawText("Hello, Happy Day!", 190, 200, 20, BLACK);
 			DrawFPS(10, 10);
@@ -91,6 +90,8 @@ namespace HappyDay
 		{
 			Update();
 			Draw();
+
+#ifndef NDEBUG
 			if (++frame % 144 == 0)
 			{
 				std::cout << "ready=" << IsWindowReady()
@@ -99,6 +100,7 @@ namespace HappyDay
 					<< " frameTime=" << GetFrameTime()
 					<< " Player " << player.GetPosition().x << ", " << player.GetPosition().y << std::endl;
 			}
+#endif
 		}
 	}
 	void Game::Draw() const
@@ -111,7 +113,7 @@ namespace HappyDay
 		player.Draw();
 
 		EndMode2D();
-		DrawUI();
+		DrawUI(playTime);
 		EndDrawing();
 	}
 

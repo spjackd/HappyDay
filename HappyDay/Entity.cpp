@@ -6,7 +6,7 @@ namespace HappyDay
 	namespace {
 		bool IsSolidTile(const Level::Tile& tile)
 		{
-			return tile.active && (tile.type == Level::TileType::Ground || tile.type == Level::TileType::Falling);
+			return tile.active && (tile.type == Level::TileType::Ground || tile.type == Level::TileType::Falling || tile.type == Level::TileType::Sliding);
 		}
 	}
 
@@ -30,33 +30,31 @@ namespace HappyDay
 		const float prevTop = position.y;        // position.y를 바꾸기 "전"에 저장
 		position.y += velocityY * deltaTime;
 
+		const Rectangle moved{ position.x, position.y, 50, 50 }; // 보정 전 위치
+		const float vy = velocityY;
+
 		isGrounded = false;
 		for (auto& tile : level)
 		{
-			if (tile.active && tile.type == Level::TileType::Hidden
-				&& velocityY < 0 && prevTop >= tile.bounds.y + tile.bounds.height
-				&& CheckCollisionRecs({ position.x, position.y, 50, 50 }, tile.bounds))
-			{
+			if (!tile.active || !CheckCollisionRecs(moved, tile.bounds)) continue;
+
+			if (tile.type == Level::TileType::Hidden && vy < 0
+				&& prevTop >= tile.bounds.y + tile.bounds.height)
 				OnHeadHit(tile);
-			}
 
 			if (!IsSolidTile(tile)) continue;
-			if (!CheckCollisionRecs({ position.x, position.y, 50, 50 }, tile.bounds)) continue;
 
-			if (velocityY > 0)
+			if (vy > 0)
 			{
-				position.y = tile.bounds.y - 50;
+				position.y = std::min(position.y, tile.bounds.y - 50);
 				isGrounded = true;
 				OnLand(tile);
 			}
-			else if (velocityY < 0)
-			{
-				position.y = tile.bounds.y + tile.bounds.height;
-			}
+			else if (vy < 0)
+				position.y = std::max(position.y, tile.bounds.y + tile.bounds.height);
+
 			velocityY = 0;
 		}
-
-		velocityX *= 0.9f;
 
 	}
 	void Entity::Draw() const
