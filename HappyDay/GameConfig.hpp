@@ -16,5 +16,7 @@ namespace HappyDay::Config
 	{
 		inline constexpr float WIDTH = 50.0f;
 		inline constexpr float HEIGHT = 50.0f;
+		inline constexpr float OFFSET_X = 3.f;
+		inline constexpr float OFFSET_Y = .5f;
 	}
 }

@@ -13,7 +13,7 @@ namespace HappyDay
 		}
 	public:
 		using Entity::Entity;
-		Rectangle GetBounds() const { return { GetPosition().x, GetPosition().y, 50, 50 }; }
+		Rectangle GetBounds() const override { return { GetPosition().x + Config::Player::OFFSET_X, GetPosition().y, Config::Player::WIDTH - Config::Player::OFFSET_X * 2, Config::Player::HEIGHT }; }
 		void Update(float deltaTime, std::span<Level::Tile> level) override;
 	};
 }

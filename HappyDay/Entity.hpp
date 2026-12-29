@@ -10,6 +10,7 @@ namespace HappyDay {
 		Vector2 position{};
 		float speed{ 350.0f };
 		bool canJump{};
+		float width{ 50.0f }, height{ 50.0f };
 
 
 	protected:
@@ -35,6 +36,7 @@ namespace HappyDay {
 		void SetCanJump(bool jump) { canJump = jump; }
 		void Move(const Vector2& delta) { velocityX += delta.x; velocityY += delta.y; }
 		void Respawn(const Vector2& respawnPoint) { position = respawnPoint; velocityX = 0; velocityY = 0; isGrounded = false; }
+		virtual Rectangle GetBounds() const { return { position.x, position.y, width, height }; }
 
 		/**
 		 * @brief 매 프레임마다 실행되는 함수입니다. 엔티티의 중력 처리 같은 작업을 수행합니다.

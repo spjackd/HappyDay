@@ -9,7 +9,7 @@ namespace HappyDay::Level
 	public:
 		LevelManager();
 
-		void LoadLevel(std::string_view levelName);
+		void LoadLevel(size_t levelIndex);
 		void UnloadLevel();
 		Level& GetCurrentLevel() { return currentLevel; }
 		const Level& GetCurrentLevel() const { return currentLevel; }

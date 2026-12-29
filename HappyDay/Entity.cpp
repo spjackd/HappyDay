@@ -18,10 +18,12 @@ namespace HappyDay
 		for (auto& tile : level)
 		{
 			if (!IsSolidTile(tile)) continue;
-			if (!CheckCollisionRecs({ position.x, position.y, 50, 50 }, tile.bounds)) continue;
+			if (!CheckCollisionRecs(GetBounds(), tile.bounds)) continue;
 
-			if (velocityX > 0)      position.x = tile.bounds.x - 50;
-			else if (velocityX < 0) position.x = tile.bounds.x + tile.bounds.width;
+			if (velocityX > 0)
+				position.x = tile.bounds.x - Config::Player::WIDTH + Config::Player::OFFSET_X;
+			else if (velocityX < 0)
+				position.x = tile.bounds.x + tile.bounds.width - Config::Player::OFFSET_X;
 			velocityX = 0;
 		}
 
@@ -30,7 +32,7 @@ namespace HappyDay
 		const float prevTop = position.y;        // position.y를 바꾸기 "전"에 저장
 		position.y += velocityY * deltaTime;
 
-		const Rectangle moved{ position.x, position.y, 50, 50 }; // 보정 전 위치
+		const Rectangle moved(GetBounds()); // 보정 전 위치
 		const float vy = velocityY;
 
 		isGrounded = false;

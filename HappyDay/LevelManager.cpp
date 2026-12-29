@@ -6,11 +6,11 @@ namespace HappyDay::Level
 	LevelManager::LevelManager()
 	{}
 
-	void LevelManager::LoadLevel(std::string_view levelName)
+	void LevelManager::LoadLevel(size_t levelIndex)
 	{
-		if (levelName == "LEVEL_1")
+		if (levelIndex < LEVELS.size())
 		{
-			currentLevel = Level(LEVEL_1);
+			currentLevel = Level(LEVELS[levelIndex]);
 		}
 		else
 		{

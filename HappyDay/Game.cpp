@@ -70,7 +70,7 @@ namespace HappyDay
 		InitWindow(Config::SCREEN_WIDTH, Config::SCREEN_HEIGHT, "Happy Day");
 		SetTargetFPS(144);
 		std::cout << IsWindowReady() << std::endl;
-		levelManager.LoadLevel("LEVEL_1");
+		levelManager.LoadLevel(levelIndex);
 		player.SetPosition(levelManager.GetCurrentLevel().GetPlayerStart());
 		camera.target = player.GetPosition();
 		camera.offset = { GetRenderWidth() / 2.0f, GetRenderHeight() / 2.0f };
@@ -119,7 +119,7 @@ namespace HappyDay
 
 	void Game::RestartLevel()
 	{
-		levelManager.LoadLevel("LEVEL_1");
+		levelManager.LoadLevel(levelIndex);
 		player.Respawn(levelManager.GetCurrentLevel().GetPlayerStart());
 	}
 
@@ -141,7 +141,7 @@ namespace HappyDay
 		const Vector2 pos = player.GetPosition();
 		const bool fell = pos.y > levelManager.GetCurrentLevel().GetMapSize().y;
 
-		if (fell || TouchesSpike({ pos.x, pos.y, 50, 50 }, levelManager.GetCurrentLevel().GetTiles()))
+		if (fell || TouchesSpike(player.GetBounds(), levelManager.GetCurrentLevel().GetTiles()))
 		{
 			RestartLevel();
 		}

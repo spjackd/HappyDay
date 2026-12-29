@@ -11,6 +11,7 @@ namespace HappyDay
 		Level::LevelManager levelManager;
 		Camera2D camera{};
 		float playTime{};
+		size_t levelIndex{};
 
 		void Update();
 		void Draw() const;
