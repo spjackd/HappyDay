@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+  branches: [main]
+pull_request:
+  branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: vcpkg 연동
+        run: '& "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" integrate install'
+
+      - name: 빌드
+        run: msbuild HappyDay.sln /m /p:Configuration=Release /p:Platform=x64 /p:VcpkgEnableManifest=true
+
+      - name: 실행 파일 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: HappyDay
+          path: |
+            x64/Release/*.exe
+            x64/Release/*.dll
+            assets/**
