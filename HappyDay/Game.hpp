@@ -13,7 +13,8 @@ namespace HappyDay
 		Camera2D camera{};
 		float playTime{};
 		size_t levelIndex{};
-		Timer restartTimer{ 1.0f, [this]() { RestartLevel(); } };
+		int tryCount{};
+		Timer restartTimer{ 1.0f, [this]() { RestartLevel(); ++tryCount; } };
 
 
 		void Update();

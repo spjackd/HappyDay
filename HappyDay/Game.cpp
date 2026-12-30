@@ -13,7 +13,7 @@ namespace HappyDay
 	namespace {
 
 		// 화면에 텍스트와 FPS를 그리는 함수
-		void DrawUI(float playTime)
+		void DrawUI(float playTime, size_t levelIndex, int tryCount)
 		{
 			DrawFPS(10, 10);
 			DrawText("Use Arrow Keys or A/D to move, Space to jump.", 10, 30, 20, BLACK);
@@ -25,6 +25,9 @@ namespace HappyDay
 
 				DrawText("Made by ajqowld205", 10, 90, 20, Fade(RED, alpha));
 			}
+
+			DrawText(TextFormat("Level: %zu", levelIndex + 1), Config::SCREEN_WIDTH - MeasureText("Level: 0", 20) - 10, 10, 20, BLACK);
+			DrawText(TextFormat("Try Count: %d", tryCount), Config::SCREEN_WIDTH - MeasureText("Try Count: 0", 20) - 10, 30, 20, BLACK);
 		}
 
 
@@ -122,7 +125,7 @@ namespace HappyDay
 		player.Draw();
 
 		EndMode2D();
-		DrawUI(playTime);
+		DrawUI(playTime, levelIndex, tryCount);
 		EndDrawing();
 	}
 
