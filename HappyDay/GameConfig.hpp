@@ -16,6 +16,14 @@ namespace HappyDay::Config
 	namespace Player
 	{
 		inline constexpr float WIDTH = 35.0f;
+		inline constexpr float HEIGHT = 45.0f;
+		inline constexpr float OFFSET_X = 3.f;
+		inline constexpr float OFFSET_Y = .5f;
+	}
+
+	namespace Enemy
+	{
+		inline constexpr float WIDTH = 25.0f;
 		inline constexpr float HEIGHT = 35.0f;
 		inline constexpr float OFFSET_X = 3.f;
 		inline constexpr float OFFSET_Y = .5f;
