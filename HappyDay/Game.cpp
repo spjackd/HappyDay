@@ -138,17 +138,10 @@ namespace HappyDay
 		playTime += deltaTime;
 
 		// 재시작 대기 중
-		if (isRestartPending)
+		if (restartTimer.IsRunning())
 		{
-			restartTimer -= deltaTime;
-
-			if (restartTimer <= 0.0f)
-			{
-				isRestartPending = false;
-				RestartLevel();
-			}
-
 			levelManager.Update(deltaTime);
+			restartTimer.Update(deltaTime);
 			UpdateCamera(camera, player.GetPosition(),
 				levelManager.GetCurrentLevel().GetMapSize());
 
@@ -171,8 +164,7 @@ namespace HappyDay
 		if (fell || TouchesSpike(player.GetBounds(),
 			levelManager.GetCurrentLevel().GetTiles()))
 		{
-			isRestartPending = true;
-			restartTimer = 1.0f;
+			restartTimer.Start();
 		}
 		else if (pos.x + Config::Player::WIDTH >
 			levelManager.GetCurrentLevel().GetGoal().value().x)
@@ -182,8 +174,7 @@ namespace HappyDay
 			if (levelIndex >= HappyDay::Level::LEVELS.size())
 				levelIndex = 0;
 
-			isRestartPending = true;
-			restartTimer = 1.0f;
+			RestartLevel();
 		}
 
 		UpdateCamera(camera, player.GetPosition(),

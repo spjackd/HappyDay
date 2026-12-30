@@ -1,6 +1,7 @@
 #pragma once
 #include "Player.hpp"
 #include "LevelManager.hpp"
+#include "Timer.hpp"
 
 namespace HappyDay
 {
@@ -12,9 +13,8 @@ namespace HappyDay
 		Camera2D camera{};
 		float playTime{};
 		size_t levelIndex{};
+		Timer restartTimer{ 1.0f, [this]() { RestartLevel(); } };
 
-		float restartTimer = 0.0f;
-		bool isRestartPending = false;
 
 		void Update();
 		void Draw() const;
