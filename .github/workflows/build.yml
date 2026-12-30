@@ -3,8 +3,14 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -14,10 +20,13 @@ jobs:
       - uses: microsoft/setup-msbuild@v2
 
       - name: vcpkg 연동
-        run: '& "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" integrate install'
+        run: |
+          git -C "$env:VCPKG_INSTALLATION_ROOT" pull
+          & "$env:VCPKG_INSTALLATION_ROOT\bootstrap-vcpkg.bat"
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" integrate install
 
       - name: 빌드
-        run: msbuild HappyDay.sln /m /p:Configuration=Release /p:Platform=x64 /p:VcpkgEnableManifest=true
+        run: msbuild HappyDay.slnx /m /p:Configuration=Release /p:Platform=x64 /p:VcpkgEnableManifest=true
 
       - name: 실행 파일 업로드
         uses: actions/upload-artifact@v4
@@ -27,3 +36,23 @@ jobs:
             x64/Release/*.exe
             x64/Release/*.dll
             assets/**
+
+      - name: 압축
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          New-Item -ItemType Directory dist
+          Copy-Item x64/Release/*.exe, x64/Release/*.dll dist
+          Copy-Item HappyDay/assets dist -Recurse
+          Compress-Archive dist/* HappyDay-${{ github.ref_name }}.zip
+
+      - name: 출처 증명
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: HappyDay-${{ github.ref_name }}.zip
+
+      - name: 릴리스 생성
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} HappyDay-${{ github.ref_name }}.zip --generate-notes
