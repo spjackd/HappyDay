@@ -27,5 +27,6 @@ namespace HappyDay::Config
 		inline constexpr float HEIGHT = 35.0f;
 		inline constexpr float OFFSET_X = 3.f;
 		inline constexpr float OFFSET_Y = .5f;
+		inline constexpr float SPEED = 180.0f;
 	}
 }

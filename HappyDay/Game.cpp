@@ -193,6 +193,7 @@ namespace HappyDay
 		levelManager.UpdateTiles(deltaTime);
 		player.Update(deltaTime, levelManager.GetCurrentLevel().GetTiles());
 
+
 		const Vector2 pos = player.GetPosition();
 		const bool fell = pos.y > levelManager.GetCurrentLevel().GetMapSize().y;
 

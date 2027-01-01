@@ -10,6 +10,11 @@ namespace HappyDay::Level
 		if (tileData.size() != 12)
 			throw std::runtime_error("Only 12 rows are allowed.");
 
+		if (!tileData.empty())
+		{
+			mapSize = { tileData[0].size() * TILE, tileData.size() * TILE };
+		}
+
 		const size_t expectedCols = tileData[0].size();
 		for (size_t row = 0; row < tileData.size(); ++row)
 		{
@@ -33,9 +38,8 @@ namespace HappyDay::Level
 				case 'L': tiles.push_back({ TileType::Sliding, bounds, Direction::Left }); break;
 				case 'R': tiles.push_back({ TileType::Sliding, bounds, Direction::Right }); break;
 				case 's': tiles.push_back({ TileType::HiddenSpike, bounds }); break;
-
-				case 'E': enemies.push_back({ { bounds.x, bounds.y }, 1.0f }); break;
-				case 'e': enemies.push_back({ { bounds.x, bounds.y }, -1.0f }); break;
+				case 'E': enemies.push_back({ { bounds.x, bounds.y }, mapSize.x, 1.0f }); break;
+				case 'e': enemies.push_back({ { bounds.x, bounds.y }, mapSize.x, -1.0f }); break;
 				default:  throw std::runtime_error("Invalid tile type.");
 				}
 			}
@@ -47,9 +51,6 @@ namespace HappyDay::Level
 		if (!goal.has_value())
 			throw std::runtime_error("Goal position not defined.");
 
-		if (!tileData.empty())
-		{
-			mapSize = { tileData[0].size() * TILE, tileData.size() * TILE };
-		}
+
 	}
 }

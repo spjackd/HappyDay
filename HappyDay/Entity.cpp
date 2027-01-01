@@ -3,7 +3,7 @@
 
 namespace HappyDay
 {
-	namespace {
+	namespace Tile {
 		bool IsSolidTile(const Level::Tile& tile)
 		{
 			return tile.active && (tile.type == Level::TileType::Ground || tile.type == Level::TileType::Falling || tile.type == Level::TileType::Sliding);
@@ -21,7 +21,7 @@ namespace HappyDay
 
 		for (auto& tile : level)
 		{
-			if (!IsSolidTile(tile)) continue;
+			if (!Tile::IsSolidTile(tile)) continue;
 			if (!CheckCollisionRecs(GetBounds(), tile.bounds)) continue;
 
 			if (velocityX > 0)
@@ -49,7 +49,7 @@ namespace HappyDay
 				&& prevTop >= tile.bounds.y + tile.bounds.height)
 				OnHeadHit(tile);
 
-			if (!IsSolidTile(tile)) continue;
+			if (!Tile::IsSolidTile(tile)) continue;
 
 			if (vy > 0)
 			{

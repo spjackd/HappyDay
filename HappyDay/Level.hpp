@@ -10,7 +10,7 @@ namespace HappyDay::Level
 	class Level {
 	private:
 		std::vector<Tile> tiles;
-		std::vector<Enemy> enemies{ Enemy({ 118, 405 }) };
+		std::vector<Enemy> enemies;
 		std::optional<Vector2> playerStart{};
 		std::optional<Vector2> goal{};
 		Vector2 mapSize{};
