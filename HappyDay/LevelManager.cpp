@@ -23,7 +23,18 @@ namespace HappyDay::Level
 		// 현재 레벨을 초기화하거나 다른 레벨로 전환할 때 필요한 작업 수행
 	}
 
-	void LevelManager::Update(float deltaTime)
+	void LevelManager::UpdateEnemies(float deltaTime)
+	{
+		for (auto& enemy : currentLevel.GetEnemies())
+		{
+			enemy.Update(deltaTime, currentLevel.GetTiles());
+		}
+
+
+	}// 현재 레벨의 업데이트 로직 수행
+
+
+	void LevelManager::UpdateTiles(float deltaTime)
 	{
 		for (auto& tile : currentLevel.GetTiles())
 		{
@@ -50,8 +61,7 @@ namespace HappyDay::Level
 				tile.timer += deltaTime;
 			}
 		}
-	}// 현재 레벨의 업데이트 로직 수행
-
+	}
 
 	void LevelManager::Draw() const
 	{
@@ -99,6 +109,11 @@ namespace HappyDay::Level
 					break;
 				}
 			}
+		}
+
+		for (const auto& enemy : currentLevel.GetEnemies())
+		{
+			enemy.Draw();
 		}
 	}
 

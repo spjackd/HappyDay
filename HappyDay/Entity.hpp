@@ -11,23 +11,32 @@ namespace HappyDay {
 		float speed{ 325.0f };
 		bool canJump{};
 		float width{ 50.0f }, height{ 50.0f };
-
+		Color color{};
 
 	protected:
 		float velocityX{};
 		float velocityY{};
 		bool isGrounded{};
+
+		virtual void OnHeadHit(Level::Tile&) {} // 머리가 천장에 부딪혔을 때 호출되는 함수
+		virtual void OnLand(Level::Tile&) {} // 착지 시 호출되는 함수
+		virtual void OnWallHit(Level::Tile&) {} // 벽에 부딪혔을 때 호출되는 함수
+
+
+	public:
+		Entity(Vector2 position, float width, float height, Color color = BLUE) : position(position), width(width), height(height), color(color) {}
+
+
 		void Jump(float jumpStrength = Config::Entity::JUMP_FORCE) {
 			velocityY = -jumpStrength; // 점프 힘 적용
 			isGrounded = false; // 점프 중이므로 바닥에 있지 않음 
 		}
-		virtual void OnHeadHit(Level::Tile&) {} // 머리가 천장에 부딪혔을 때 호출되는 함수
-		virtual void OnLand(Level::Tile&) {} // 착지 시 호출되는 함수
 
+		float GetVelocityX() const { return velocityX; }
+		float GetVelocityY() const { return velocityY; }
 
-	public:
-		virtual ~Entity() = default;
-
+		void SetColor(const Color& c) { color = c; }
+		Color GetColor() const { return color; }
 		void SetPosition(const Vector2& pos) { position = pos; }
 		Vector2 GetPosition() const { return position; }
 		void SetSpeed(float s) { speed = s; }

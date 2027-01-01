@@ -13,7 +13,8 @@ namespace HappyDay::Level
 		void UnloadLevel();
 		Level& GetCurrentLevel() { return currentLevel; }
 		const Level& GetCurrentLevel() const { return currentLevel; }
-		void Update(float deltaTime);
+		void UpdateTiles(float deltaTime);
+		void UpdateEnemies(float deltaTime);
 		void Draw() const;
 
 	private:

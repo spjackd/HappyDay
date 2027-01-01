@@ -10,6 +10,7 @@
 
 namespace HappyDay
 {
+	bool runGame = true;
 	namespace {
 
 		// 화면에 텍스트와 FPS를 그리는 함수
@@ -26,8 +27,8 @@ namespace HappyDay
 				DrawText("Made by ajqowld205", 10, 90, 20, Fade(RED, alpha));
 			}
 
-			DrawText(TextFormat("Level: %zu", levelIndex + 1), Config::SCREEN_WIDTH - MeasureText("Level: 0", 20) - 10, 10, 20, BLACK);
-			DrawText(TextFormat("Try Count: %d", tryCount), Config::SCREEN_WIDTH - MeasureText("Try Count: 0", 20) - 10, 30, 20, BLACK);
+			DrawText(TextFormat("Level: %02zu", levelIndex + 1), Config::SCREEN_WIDTH - MeasureText("Level: 00", 20) - 10, 10, 20, BLACK);
+			DrawText(TextFormat("Try Count: %d", tryCount), Config::SCREEN_WIDTH - MeasureText("Try Count: 00", 20) - 10, 30, 20, BLACK);
 		}
 
 
@@ -100,6 +101,8 @@ namespace HappyDay
 		int frame{};
 		while (!WindowShouldClose())
 		{
+			if (!runGame) break;
+
 			Update();
 			Draw();
 
@@ -135,6 +138,34 @@ namespace HappyDay
 		player.Respawn(*levelManager.GetCurrentLevel().GetPlayerStart());
 	}
 
+	bool Game::CheckEnemyCollision(float deltaTime)
+	{
+		auto& enemies = levelManager.GetCurrentLevel().GetEnemies();
+		const Rectangle p = player.GetBounds();
+		const float vy = player.GetVelocityY();
+		const float prevBottom = p.y + p.height - vy * deltaTime;
+
+		for (auto it = enemies.begin(); it != enemies.end(); )
+		{
+			const Rectangle e = it->GetBounds();
+			if (!CheckCollisionRecs(p, e)) { ++it; continue; }
+
+			if (vy > 0 && prevBottom <= e.y + 10.0f)
+			{
+				it = enemies.erase(it);
+				player.Jump(Config::Entity::JUMP_FORCE / 1.5f);
+			}
+			else return true;   // 플레이어 사망
+		}
+		return false;
+	}
+
+	void Game::GameClear()
+	{
+		printf("Game Clear! Total Play Time: %.2f seconds, Total Try Count: %d\n", playTime, tryCount);
+		runGame = false;
+	}
+
 	void Game::Update()
 	{
 		float deltaTime = GetFrameTime();
@@ -143,7 +174,7 @@ namespace HappyDay
 		// 재시작 대기 중
 		if (restartTimer.IsRunning())
 		{
-			levelManager.Update(deltaTime);
+			levelManager.UpdateTiles(deltaTime);
 			restartTimer.Update(deltaTime);
 			UpdateCamera(camera, player.GetPosition(),
 				levelManager.GetCurrentLevel().GetMapSize());
@@ -158,13 +189,16 @@ namespace HappyDay
 
 		if (IsKeyPressed(KEY_C)) camera.zoom = 1.0f;
 
-		levelManager.Update(deltaTime);
+		levelManager.UpdateEnemies(deltaTime);
+		levelManager.UpdateTiles(deltaTime);
 		player.Update(deltaTime, levelManager.GetCurrentLevel().GetTiles());
 
 		const Vector2 pos = player.GetPosition();
 		const bool fell = pos.y > levelManager.GetCurrentLevel().GetMapSize().y;
 
-		if (fell || TouchesSpike(player.GetBounds(),
+		const bool hit = CheckEnemyCollision(deltaTime);
+
+		if (hit || fell || TouchesSpike(player.GetBounds(),
 			levelManager.GetCurrentLevel().GetTiles()))
 		{
 			restartTimer.Start();
@@ -175,9 +209,9 @@ namespace HappyDay
 			levelIndex++;
 
 			if (levelIndex >= HappyDay::Level::LEVELS.size())
-				levelIndex = 0;
-
-			RestartLevel();
+				GameClear();
+			else
+				RestartLevel();
 		}
 
 		UpdateCamera(camera, player.GetPosition(),

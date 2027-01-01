@@ -15,16 +15,21 @@ namespace HappyDay
 	{
 		// X축
 		position.x += velocityX * deltaTime;
+
+		const Rectangle body = GetBounds();
+		const float offsetX = body.x - position.x; // body.x와 position.x의 차이 계산
+
 		for (auto& tile : level)
 		{
 			if (!IsSolidTile(tile)) continue;
 			if (!CheckCollisionRecs(GetBounds(), tile.bounds)) continue;
 
 			if (velocityX > 0)
-				position.x = tile.bounds.x - Config::Player::WIDTH + Config::Player::OFFSET_X;
+				position.x = tile.bounds.x - body.width - offsetX;
 			else if (velocityX < 0)
-				position.x = tile.bounds.x + tile.bounds.width - Config::Player::OFFSET_X;
+				position.x = tile.bounds.x + tile.bounds.width - offsetX;
 			velocityX = 0;
+			OnWallHit(tile);
 		}
 
 		// Y축
@@ -48,7 +53,7 @@ namespace HappyDay
 
 			if (vy > 0)
 			{
-				position.y = std::min(position.y, tile.bounds.y - Config::Player::HEIGHT);
+				position.y = std::min(position.y, tile.bounds.y - moved.height);
 				isGrounded = true;
 				OnLand(tile);
 			}
@@ -61,6 +66,6 @@ namespace HappyDay
 	}
 	void Entity::Draw() const
 	{
-		DrawRectangleRec({ position.x, position.y, Config::Player::WIDTH, Config::Player::HEIGHT }, BLUE);
+		DrawRectangleRec({ position.x, position.y, width, height }, color);
 	}
 }
