@@ -36,6 +36,15 @@ namespace HappyDay
 			Jump(Config::Entity::JUMP_FORCE);
 		}
 
+		if (isGrounded) coyoteTimer.Start();
+		else            coyoteTimer.Update(deltaTime);
+
+		if (IsKeyDown(KEY_SPACE) && coyoteTimer.IsRunning())
+		{
+			Jump(Config::Entity::JUMP_FORCE);
+			coyoteTimer.Stop();
+		}
+
 		// 좌우 이동 처리
 		if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A))
 		{

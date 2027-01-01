@@ -44,7 +44,7 @@ namespace HappyDay {
 		bool GetCanJump() const { return canJump; }
 		void SetCanJump(bool jump) { canJump = jump; }
 		void Move(const Vector2& delta) { velocityX += delta.x; velocityY += delta.y; }
-		void Respawn(const Vector2& respawnPoint) { position = respawnPoint; velocityX = 0; velocityY = 0; isGrounded = false; }
+		virtual void Respawn(const Vector2& respawnPoint) { position = respawnPoint; velocityX = 0; velocityY = 0; isGrounded = false; }
 		virtual Rectangle GetBounds() const { return { position.x, position.y, width, height }; }
 
 		/**
